@@ -196,11 +196,6 @@
       {% if entry.abstract %}
         <a class="abstract btn btn-sm z-depth-0" role="button">Abstract</a>
       {% endif %}
-      {% if entry.award %}
-        <a class="award btn btn-sm z-depth-0" role="button">
-          {%- if entry.award_name %}{{ entry.award_name }}{% else %}Awards{% endif -%}
-        </a>
-      {% endif %}
       {% if entry.media %}
         <a class="press btn btn-sm z-depth-0" role="button">Media</a>
       {% endif %}
@@ -263,6 +258,13 @@
         <a href="{{ entry.website }}" class="btn btn-sm z-depth-0" role="button">Website</a>
       {% endif %}
     </div>
+    {% if entry.award %}
+      <!-- Award shown directly below the buttons, no toggle button -->
+      <div class="award-line">
+        <i class="fa-solid fa-trophy"></i>
+        <span>{{ entry.award | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>
+      </div>
+    {% endif %}
     {% if site.enable_publication_badges %}
       {% assign entry_has_altmetric_badge = false %}
       {% if entry.altmetric and entry.altmetric != 'false' %}
@@ -346,13 +348,6 @@
           {% endif %}
         </div>
       {% endif %}
-    {% endif %}
-
-    {% if entry.award %}
-      <!-- Hidden award block -->
-      <div class="award hidden">
-        <p>{{ entry.award | markdownify | remove: '<p>' | remove: '</p>' }}</p>
-      </div>
     {% endif %}
 
     {% if entry.media %}

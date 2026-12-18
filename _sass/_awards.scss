@@ -1,0 +1,19 @@
+// Awards shown directly under each publication entry (replaces the toggle button)
+.award-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin-top: 0.3rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--global-theme-color);
+
+  i {
+    color: #d4a017;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+  }
+}
